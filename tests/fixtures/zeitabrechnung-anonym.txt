@@ -1,0 +1,22 @@
+Zeitabrechnung (anonymisierte Testdatei — keine echten Personendaten)
+
+Abrechnungsmonat 03/2026
+
+01 MO  KO* 07:35 GE* 15:50 0,75 7,60 8,00 8,25 +0,25 16,00
+02 DI  KO* 07:35 GE* 15:50 0,75 7,60 8,00 8,00 0,00 24,00
+03 MI  URLAUB
+04 DO  URLAUB
+05 FR  KO* 13:30 GE* 21:30 0,75 7,60 8,00 8,15 +0,15 32,00
+06 SA  FEIERTAG
+08 MO  KRANK
+09 DI  KO* 21:00 GE* 06:30 0,75 7,60 8,00 8,00 0,00 40,00
+
+Übertrag aus Vormonat +12,50
+Übertrag in Folgemonat -3,25
+Periode (01.03.2026 - 31.03.2026) 152,00 160,00 148,75 -3,25
+Bereitschaft zur Auszahlung +7,20
+Bereitschaft in das AZK +2,00
+
+Bereitschaftsdienste
+15.03.2026  Hausdienst  11:30  20:00  100  50  7,20
+22.03.2026  Nachtdienst  20:00  08:00  100  100  12,00

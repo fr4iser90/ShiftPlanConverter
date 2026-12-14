@@ -30,7 +30,7 @@
       }
     },
     "dayHeaderPattern": "1\\s+2\\s+3\\s+4\\b",
-    "skipLinePatterns": ["^Mandant\\s*:", "^Ver\\.:", "_{5,}", "Lang\\s+Heike"],
+    "skipLinePatterns": ["^Mandant\\s*:", "^Ver\\.:", "_{5,}"],
     "minCodeHits": 10
   },
   "mainSectionRestart": "Zeitabrechnung",

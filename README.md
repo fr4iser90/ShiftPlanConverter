@@ -24,6 +24,17 @@ Der Converter wandelt nur PDFs um. Zum automatischen Download aus LOGA3 gibt es 
 
 Ablauf: LOGA3-App → PDFs speichern → hier per Drag & Drop öffnen. Details: [LOGA3-Automation](https://github.com/fr4iser90/LOGA3-Automation).
 
+## Wartung & Stabilität
+
+- **Keine offene LOGA-API:** Der Converter wertet das **PDF-Exportformat** von LOGA3 aus
+  (Zeitabrechnung, Codeplan). Es gibt keine stabile Schnittstelle zu LOGA — ändert LOGA das
+  PDF-Layout (z. B. durch ein Update), kann die Erkennung brechen. Die App weist in dem Fall
+  darauf hin und erklärt, wie du die Struktur anonymisiert meldest.
+- **Wartung:** Patrick Böhme. Wartung und Weiterentwicklung laufen KI-gestützt mit
+  **lokal gehosteter KI** — es gehen dabei keine Daten an Dritte.
+- **Feedback:** Über die Analyse-Fläche in der App (anonymisierte Struktur, keine
+  personenbezogenen Daten) oder per Kontakt (siehe Impressum).
+
 ## Setup
 
 ### Docker (empfohlen)

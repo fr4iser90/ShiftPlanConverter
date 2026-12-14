@@ -7,7 +7,13 @@ Version in [`src/version.json`](./src/version.json) (also shown in the web app f
 
 ## Unreleased
 
+### Added
+- Maintenance/stability notice (README, help modal, footer): no public LOGA API — the converter reads LOGA3's PDF export format, so LOGA changes can break detection; maintained by Patrick Böhme, AI-assisted via locally hosted AI (no data to third parties)
+- Fail-loud on unknown PDF format: explicit hint ("no known LOGA timesheet format recognized") + feedback path instead of a silent "no entries" message; the message is now also shown in the preview
+- Fixture tests for the timesheet parser: `tests/fixtures/zeitabrechnung-anonym.txt` + `tests/parserZeitabrechnung.test.js`
+
 ### Changed
+- `parsers-pdf.json`: removed a personalized skip pattern — repo policy: no personal parser examples
 - Shifts / month summary: `sessionStorage` instead of long-lived localStorage; removed legacy full-PDF data-URL cache
 - Footer: “Clear local data”; privacy: web vs mobile (no AES in the browser)
 

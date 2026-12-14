@@ -1254,8 +1254,8 @@ initPDFLoad({
             if (previewContent) {
                 previewContent.innerHTML = '';
                 const errorDiv = document.createElement('div');
-                errorDiv.className = 'text-red-500';
-                errorDiv.textContent = 'Keine Einträge – siehe Meldung.';
+                errorDiv.className = 'text-red-600 text-sm whitespace-pre-line';
+                errorDiv.textContent = msg;
                 previewContent.appendChild(errorDiv);
             }
             return;

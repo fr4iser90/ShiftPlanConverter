@@ -7,7 +7,13 @@ Version in [`src/version.json`](./src/version.json) (auch Footer der Web-App).
 
 ## Unreleased
 
+### Hinzugefügt
+- Wartungs-/Stabilitäts-Hinweis (README, Hilfe-Modal, Footer): keine offene LOGA-API — der Converter wertet das PDF-Exportformat von LOGA3 aus, LOGA-Änderungen können die Erkennung betreffen; Wartung Patrick Böhme, KI-gestützt via lokal gehosteter KI (keine Daten an Dritte)
+- Fail-loud bei unbekanntem PDF-Format: klarer Hinweis („Kein bekanntes LOGA-Zeitabrechnungs-Format erkannt“) + Feedback-Weg statt stiller „keine Einträge“-Meldung; die Meldung erscheint jetzt auch in der Vorschau
+- Fixture-Tests für den Zeitabrechnungs-Parser: `tests/fixtures/zeitabrechnung-anonym.txt` + `tests/parserZeitabrechnung.test.js`
+
 ### Geändert
+- `parsers-pdf.json`: personalisiertes Skip-Pattern entfernt — Repo-Policy: keine personenbezogenen Parser-Beispiele
 - Schichten / Monatsübersicht: `sessionStorage` statt dauerhaftem localStorage; Legacy-PDF-DataURL-Cache entfernt
 - Footer: „Lokale Daten löschen“; Datenschutz: Web vs. Mobile (kein AES im Browser)
 - Pflege/Ärzte: ein Bereich **OP**, Rollen darunter (ATA / OTA / Anästhesie), je Rolle eine Mapping-Datei; leere/unvalidierte Rollen markiert

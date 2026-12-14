@@ -142,8 +142,36 @@ export function parseTimeSheet(pdfText, profession, bereich, preset, hospitalMap
         summaries = null,
     } = parserFn(pdfText);
 
+    // Fail-loud: unbekanntes/changed PDF-Layout darf nicht still als „keine Einträge“ enden.
+    const feedbackHint =
+        'Unten bei „Analyse zur Parser-Entwicklung“ die Struktur anonymisieren und an den Maintainer senden.';
+
     if (!year || !month) {
-        return { entries: [], year: null, month: null, summary: null, summaries: [], source: 'zeitabrechnung' };
+        return {
+            entries: [],
+            year: null,
+            month: null,
+            summary: null,
+            summaries: [],
+            source: 'zeitabrechnung',
+            hint:
+                `Kein bekanntes LOGA-Zeitabrechnungs-Format erkannt (Monatsangabe „Abrechnungsmonat“ fehlt) — ` +
+                `möglicherweise hat LOGA das PDF-Layout geändert. ${feedbackHint}`,
+        };
+    }
+
+    if (!rawMain.length && !rawBereitschaft.length) {
+        return {
+            entries: [],
+            year,
+            month,
+            summary: null,
+            summaries: [],
+            source: 'zeitabrechnung',
+            hint:
+                `PDF-Text vorhanden, aber keine bekannten Zeilen (Schichten/Urlaub/Bereitschaft) erkannt — ` +
+                `möglicherweise hat LOGA das PDF-Layout geändert. ${feedbackHint}`,
+        };
     }
 
     const table = resolvePresetTable(mapping, preset);
