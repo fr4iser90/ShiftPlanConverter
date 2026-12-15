@@ -1325,27 +1325,26 @@ window.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const content = document.getElementById('rawTextOutput').textContent;
             
-            // Fehlende Schichten sammeln
+            // Fehlende Schichten sammeln (Zeitspannen als Array → JSON-Payload in api.js)
             const missingShiftsList = document.getElementById('missingShiftsList');
-            let missingShiftsText = "";
+            const missingShifts = [];
             if (missingShiftsList && missingShiftsList.children.length > 0) {
-                missingShiftsText = "FEHLENDE SCHICHTEN:\n";
                 Array.from(missingShiftsList.children).forEach(child => {
-                    missingShiftsText += "- " + child.querySelector('span').textContent + "\n";
+                    const span = child.querySelector('span');
+                    if (span) missingShifts.push(span.textContent);
                 });
-                missingShiftsText += "\n";
             }
 
             const profession = document.getElementById('professionSelect')?.value;
-            const bereich = document.getElementById('bereichSelect')?.value;
+            const area = document.getElementById('bereichSelect')?.value;
             const hospital = document.getElementById('krankenhausSelect')?.value;
-            
+
             sendStructureFeedback(
-                appConfig.maintainerEmail, 
-                hospital, 
-                profession, 
-                bereich, 
-                missingShiftsText, 
+                appConfig.maintainerEmail,
+                hospital,
+                profession,
+                area,
+                missingShifts,
                 content
             );
         });
@@ -1357,13 +1356,13 @@ window.addEventListener('DOMContentLoaded', () => {
             const shiftTypes = getCurrentShiftTypes();
             const hospital = document.getElementById('krankenhausSelect')?.value;
             const profession = document.getElementById('professionSelect')?.value;
-            const bereich = document.getElementById('bereichSelect')?.value;
-            
+            const area = document.getElementById('bereichSelect')?.value;
+
             sendMappingProposal(
                 appConfig.maintainerEmail,
                 hospital,
                 profession,
-                bereich,
+                area,
                 shiftTypes
             );
         });

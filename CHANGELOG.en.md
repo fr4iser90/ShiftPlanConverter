@@ -5,17 +5,24 @@ English. German: [CHANGELOG.md](./CHANGELOG.md)
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version in [`src/version.json`](./src/version.json) (also shown in the web app footer).
 
-## Unreleased
+## 0.3.0 — 2026-12-14
 
 ### Added
 - Maintenance/stability notice (README, help modal, footer): no public LOGA API — the converter reads LOGA3's PDF export format, so LOGA changes can break detection; maintained by Patrick Böhme, AI-assisted via locally hosted AI (no data to third parties)
 - Fail-loud on unknown PDF format: explicit hint ("no known LOGA timesheet format recognized") + feedback path instead of a silent "no entries" message; the message is now also shown in the preview
 - Fixture tests for the timesheet parser: `tests/fixtures/zeitabrechnung-anonym.txt` + `tests/parserZeitabrechnung.test.js`
+- Mapping proposals & structure feedback: machine-readable JSON block (marker `SHIFTPLAN-MAPPING-JSON`) in the mail body — basis for the mapping pipeline (mailbox → local AI → draft). Oversized payloads fall back to a clipboard copy instead of `mailto:` (truncation risk in mail clients)
 
 ### Changed
+- Naming: “LOGA3 Downloads”/“Desktop-App” consistently renamed to “LOGA3-Automation (PC)” across all pages
+- Mapping proposals: `SPECIAL:*` entries are no longer included; `sendStructureFeedback` now expects missing shifts as an array
 - `parsers-pdf.json`: removed a personalized skip pattern — repo policy: no personal parser examples
 - Shifts / month summary: `sessionStorage` instead of long-lived localStorage; removed legacy full-PDF data-URL cache
 - Footer: “Clear local data”; privacy: web vs mobile (no AES in the browser)
+- Nursing/medics: one area **OP** with roles beneath (ATA / OTA / anaesthesia), one mapping file per role; empty/unvalidated roles marked
+- Multi-person code plan: recognized names offered for selection after parsing (no mixing without a name choice)
+- iOS upload: removed duplicate `pdfInput.click()`; show file name after selection
+- Cache: Nginx max. 1 day for JS/CSS; HTML/`sw.js` no-cache; service worker network-first (`spc-shell-v3`)
 
 ## 0.2.0 — 2026-08-02
 
